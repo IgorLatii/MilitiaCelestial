@@ -4,7 +4,6 @@
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\.*$</field>
     <field name="win.eventdata.parentImage" type="pcre2">(?i)^.*explorer\.exe$</field>
-    <options>no_full_log</options>
     <description>Synthetic Start End Wildcards</description>
   </rule>
 </group>

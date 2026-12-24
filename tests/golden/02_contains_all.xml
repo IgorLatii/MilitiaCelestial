@@ -4,7 +4,6 @@
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.commandLine" type="pcre2">(?i)^.*Bypass.*$</field>
     <field name="win.eventdata.commandLine" type="pcre2">(?i)^.*Invoke-.*$</field>
-    <options>no_full_log</options>
     <description>Synthetic Contains All CommandLine</description>
     <mitre>
       <id>T1059</id>

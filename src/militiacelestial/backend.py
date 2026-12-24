@@ -533,7 +533,6 @@ class WazuhBackend(Backend):  # type: ignore[misc]
                 mitre_ids=mitre,
                 groups=groups,
                 comments=[comment],
-                options=["no_full_log"],
                 sigma_key=key,
                 warnings=warnings,
             )

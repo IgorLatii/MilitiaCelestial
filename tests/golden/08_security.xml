@@ -4,7 +4,6 @@
     <if_sid>60001</if_sid>
     <field name="win.eventdata.newProcessName" type="pcre2">(?i)^.*\\cmd\.exe$</field>
     <field name="win.system.eventID" type="pcre2">^4688$</field>
-    <options>no_full_log</options>
     <description>Synthetic Security EventID</description>
   </rule>
 </group>

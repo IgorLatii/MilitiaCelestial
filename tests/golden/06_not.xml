@@ -4,7 +4,6 @@
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)^.*cmd\.exe.*$</field>
     <field name="win.eventdata.user" type="pcre2" negate="yes">(?i)^NT AUTHORITY\\SYSTEM$</field>
-    <options>no_full_log</options>
     <description>Synthetic Not Selection</description>
   </rule>
 </group>
