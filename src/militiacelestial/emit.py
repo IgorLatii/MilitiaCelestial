@@ -40,7 +40,7 @@ def _document_from_rules(rules: list[WazuhRule]) -> str:
     grouped: dict[str, list[WazuhRule]] = defaultdict(list)
     for rule in rules:
         grouped[_group_name(rule.groups)].append(rule)
-    chunks = ['<?xml version="1.0" encoding="UTF-8"?>']
+    chunks: list[str] = []
     if not grouped:
         chunks.append('<group name="sigma,">\n</group>\n')
         return "\n".join(chunks)
@@ -72,14 +72,6 @@ def _render_rule(rule: WazuhRule) -> str:
     if rule.noalert:
         attrib["noalert"] = "1"
     element = Element("rule", attrib)
-    for comment in rule.comments:
-        text = _COMMENT_DASH.sub("-", comment)
-        comment_el = Element("info", {"type": "comment"})
-        comment_el.text = text
-        # Keep DRL attribution as an XML comment plus <info> for parsers
-        # that strip comments. The comment itself is injected in the string
-        # form below because ElementTree pretty-print of Comment is awkward.
-        element.append(comment_el)
     if rule.if_sid:
         _text_child(element, "if_sid", rule.if_sid)
     if rule.if_group:
@@ -108,9 +100,6 @@ def _render_rule(rule: WazuhRule) -> str:
         mitre = SubElement(element, "mitre")
         for technique in rule.mitre_ids:
             _text_child(mitre, "id", technique)
-    if rule.groups:
-        inner = ",".join(g.rstrip(",") for g in rule.groups if g) + ","
-        _text_child(element, "group", inner)
     body = tostring(element, encoding="unicode")
     comment_xml = "".join(
         f"    <!-- {escape(_COMMENT_DASH.sub('-', c))} -->\n" for c in rule.comments

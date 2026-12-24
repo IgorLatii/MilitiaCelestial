@@ -110,3 +110,12 @@ def test_golden_xml_snapshots(tmp_path: Path) -> None:
 def _normalize(xml: str) -> str:
     lines = [line.strip() for line in xml.splitlines() if line.strip()]
     return "\n".join(lines)
+
+def test_wazuh_xml_compatibility(tmp_path: Path) -> None:
+    for yaml_path in sorted(GOLDEN.glob("*.yml")):
+        xml = _convert(yaml_path, tmp_path / yaml_path.stem)
+        assert xml.startswith('<group name=')
+        assert "<?xml" not in xml
+        assert '<info type="comment">' not in xml
+        assert "<group>" not in xml
+        assert "Converted with MilitiaCelestial" in xml
